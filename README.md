@@ -270,3 +270,5 @@ npm run dev
 ## 📄 License & Attribution
 
 Designed and developed for **Jay Furniture**. Crafted for modern living and timeless spaces.
+#   j a y - f u r n i t u r e  
+ 
