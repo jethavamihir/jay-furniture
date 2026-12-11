@@ -1,0 +1,28 @@
+{
+  "name": "jay-furniture-monorepo",
+  "version": "1.0.0",
+  "description": "Jay Furniture — Premium Modular Furniture E-Commerce & WhatsApp Ordering Platform",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "client": "npm run dev --prefix client",
+    "server": "npm run dev --prefix server",
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "build:client": "npm run build --prefix client",
+    "test:server": "npm test --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "keywords": [
+    "furniture",
+    "ecommerce",
+    "whatsapp-ordering",
+    "react",
+    "express",
+    "mysql",
+    "modular-furniture"
+  ],
+  "author": "Jay Furniture Engineering Team",
+  "license": "ISC"
+}

@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #131315;
+  --color-secondary: #5C3F2B;
+  --color-accent: #C5A047;
+  --color-background: #F6F4F0;
+  --color-surface: #FFFFFF;
+  --color-text: #18191E;
+  --color-muted: #737377;
+  --color-border: #E8E3DA;
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+    color: var(--color-text);
+    background-color: var(--color-background);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+}
+
+/* Subtle Architectural Backdrop Grid */
+.bg-grid-pattern {
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-grid-pattern-dark {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Modern Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4EFE6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D1C6B3;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #BDB09A;
+}
+
+/* Hotspot Pin Pulse Animation */
+@keyframes pulse-pin {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+
+.hotspot-pulse {
+  animation: pulse-pin 2.2s infinite;
+}
+
+/* Glassmorphism Classes */
+.glass-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(232, 227, 218, 0.8);
+}
+
+.glass-dark {
+  background: rgba(19, 19, 21, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Reusable UI Components */
+@layer components {
+  .btn-pill-dark {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-charcoal-900 text-white text-xs font-semibold uppercase tracking-wider hover:bg-charcoal-800 transition-all duration-200 active:scale-95 shadow-sm;
+  }
+
+  .btn-pill-gold {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-gold-500 text-charcoal-950 text-xs font-bold uppercase tracking-wider hover:bg-gold-400 transition-all duration-200 active:scale-95 shadow-sm;
+  }
+
+  .btn-pill-outline {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full border border-charcoal-900/30 text-charcoal-800 text-xs font-semibold hover:border-charcoal-900 hover:bg-charcoal-900 hover:text-white transition-all duration-200 active:scale-95;
+  }
+
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#25D366] text-white text-xs font-bold hover:bg-[#1EBE5D] transition-all duration-200 active:scale-95 shadow-md;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-charcoal-900 text-white text-xs font-bold uppercase tracking-wider hover:bg-charcoal-800 transition-all duration-200 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-sand-300 text-charcoal-800 text-xs font-semibold hover:bg-sand-100 hover:border-sand-400 transition-all duration-200 active:scale-95;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gold-500 text-charcoal-950 text-xs font-bold uppercase tracking-wider hover:bg-gold-400 transition-all duration-200 active:scale-95 shadow-md;
+  }
+}
